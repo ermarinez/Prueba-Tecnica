@@ -7,16 +7,16 @@ import { getApiErrorMessage } from '../api/axiosClient'
 import type { User } from '../types/user'
 
 const schema = z.object({
-  name: z.string().min(1, 'Name is required').max(100, 'Max 100 characters'),
-  email: z.string().min(1, 'Email is required').max(150, 'Max 150 characters').email('Invalid email'),
+  name: z.string().min(1, 'El nombre es requerido').max(100, 'Máximo 100 caracteres').regex(/^[^\d]+$/, 'El nombre no puede contener números'),
+  email: z.string().min(1, 'El correo es requerido').max(150, 'Máximo 150 caracteres').email('Correo inválido'),
   phone: z
     .string()
-    .max(20, 'Max 20 characters')
-    .regex(/^\d*$/, 'Phone must contain only digits')
+    .max(20, 'Máximo 20 caracteres')
+    .regex(/^\+?[\d\s\-()+]+$/, 'El teléfono contiene caracteres no permitidos')
     .optional()
     .or(z.literal('')),
-  company: z.string().max(100, 'Max 100 characters').optional().or(z.literal('')),
-  city: z.string().max(100, 'Max 100 characters').optional().or(z.literal('')),
+  company: z.string().max(100, 'Máximo 100 caracteres').optional().or(z.literal('')),
+  city: z.string().max(100, 'Máximo 100 caracteres').optional().or(z.literal('')),
 })
 
 type FormValues = z.infer<typeof schema>
@@ -108,7 +108,7 @@ export function UserDetailModal({ userId, onClose, onUpdated, onDelete }: UserDe
       {/* Header */}
       <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
         <h2 className="text-lg font-semibold text-gray-800">
-          {editing ? 'Edit User' : 'User Detail'}
+          {editing ? 'Editar usuario' : 'Detalle de usuario'}
         </h2>
         <button
           type="button"
@@ -137,12 +137,12 @@ export function UserDetailModal({ userId, onClose, onUpdated, onDelete }: UserDe
         {/* View mode */}
         {user && !editing && (
           <dl className="flex flex-col gap-4">
-            <DetailRow label="Name" value={user.name} />
-            <DetailRow label="Email" value={user.email} />
-            <DetailRow label="Phone" value={user.phone ?? '—'} />
-            <DetailRow label="Company" value={user.company ?? '—'} />
-            <DetailRow label="City" value={user.city ?? '—'} />
-            <DetailRow label="Created" value={new Date(user.createdAt).toLocaleDateString()} />
+            <DetailRow label="Nombre" value={user.name} />
+            <DetailRow label="Correo" value={user.email} />
+            <DetailRow label="Teléfono" value={user.phone ?? '—'} />
+            <DetailRow label="Empresa" value={user.company ?? '—'} />
+            <DetailRow label="Ciudad" value={user.city ?? '—'} />
+            <DetailRow label="Creado" value={new Date(user.createdAt).toLocaleDateString()} />
           </dl>
         )}
 
@@ -160,7 +160,7 @@ export function UserDetailModal({ userId, onClose, onUpdated, onDelete }: UserDe
               </div>
             )}
 
-            <Field label="Name *" error={errors.name?.message}>
+            <Field label="Nombre *" error={errors.name?.message}>
               <input
                 {...register('name')}
                 type="text"
@@ -168,7 +168,7 @@ export function UserDetailModal({ userId, onClose, onUpdated, onDelete }: UserDe
               />
             </Field>
 
-            <Field label="Email *" error={errors.email?.message}>
+            <Field label="Correo *" error={errors.email?.message}>
               <input
                 {...register('email')}
                 type="email"
@@ -176,7 +176,7 @@ export function UserDetailModal({ userId, onClose, onUpdated, onDelete }: UserDe
               />
             </Field>
 
-            <Field label="Phone" error={errors.phone?.message}>
+            <Field label="Teléfono" error={errors.phone?.message}>
               <input
                 {...register('phone')}
                 type="text"
@@ -186,14 +186,14 @@ export function UserDetailModal({ userId, onClose, onUpdated, onDelete }: UserDe
             </Field>
 
             <div className="grid grid-cols-2 gap-4">
-              <Field label="Company" error={errors.company?.message}>
+              <Field label="Empresa" error={errors.company?.message}>
                 <input
                   {...register('company')}
                   type="text"
                   className={inputClass(!!errors.company)}
                 />
               </Field>
-              <Field label="City" error={errors.city?.message}>
+              <Field label="Ciudad" error={errors.city?.message}>
                 <input
                   {...register('city')}
                   type="text"
@@ -214,7 +214,7 @@ export function UserDetailModal({ userId, onClose, onUpdated, onDelete }: UserDe
               onClick={handleClose}
               className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
             >
-              Close
+              Cerrar
             </button>
             {user && (
               <div className="flex gap-2">
@@ -223,14 +223,14 @@ export function UserDetailModal({ userId, onClose, onUpdated, onDelete }: UserDe
                   onClick={() => onDelete(user.id)}
                   className="px-4 py-2 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition-colors"
                 >
-                  Delete
+                  Eliminar
                 </button>
                 <button
                   type="button"
                   onClick={() => setEditing(true)}
                   className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors"
                 >
-                  Edit
+                  Editar
                 </button>
               </div>
             )}
@@ -243,7 +243,7 @@ export function UserDetailModal({ userId, onClose, onUpdated, onDelete }: UserDe
               disabled={isSubmitting}
               className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 disabled:opacity-50 transition-colors"
             >
-              Cancel
+              Cancelar
             </button>
             <button
               type="submit"
@@ -251,7 +251,7 @@ export function UserDetailModal({ userId, onClose, onUpdated, onDelete }: UserDe
               disabled={isSubmitting}
               className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
             >
-              {isSubmitting ? 'Saving…' : 'Save changes'}
+              {isSubmitting ? 'Guardando…' : 'Guardar cambios'}
             </button>
           </>
         )}

@@ -4,8 +4,8 @@ interface EmptyStateProps {
 }
 
 export function EmptyState({
-  title = 'No users found',
-  description = 'Try adjusting your search or filters, or create a new user.',
+  title = 'No se encontraron usuarios',
+  description = 'Intenta ajustar tu búsqueda o filtros, o crea un nuevo usuario.',
 }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center py-20 text-center">

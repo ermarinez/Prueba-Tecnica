@@ -12,7 +12,7 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
   return (
     <nav className="flex items-center justify-center gap-1 py-4" aria-label="Pagination">
       <PageButton
-        label="Previous"
+        label="Anterior"
         onClick={() => onPageChange(page - 1)}
         disabled={page <= 1}
       />
@@ -33,7 +33,7 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
       )}
 
       <PageButton
-        label="Next"
+        label="Siguiente"
         onClick={() => onPageChange(page + 1)}
         disabled={page >= totalPages}
       />

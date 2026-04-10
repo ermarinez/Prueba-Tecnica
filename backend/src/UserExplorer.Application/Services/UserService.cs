@@ -38,6 +38,15 @@ public class UserService
 
     public async Task<UserResponseDto> CreateUserAsync(UserCreateDto dto, CancellationToken ct = default)
     {
+        dto = dto with
+        {
+            Name    = dto.Name.Trim(),
+            Email   = dto.Email.Trim().ToLowerInvariant(),
+            Phone   = dto.Phone?.Trim(),
+            Company = dto.Company?.Trim(),
+            City    = dto.City?.Trim(),
+        };
+
         var validation = await _createValidator.ValidateAsync(dto, ct);
         if (!validation.IsValid)
             throw new ValidationException(validation.Errors);
@@ -50,6 +59,15 @@ public class UserService
 
     public async Task<UserResponseDto> UpdateUserAsync(Guid id, UserUpdateDto dto, CancellationToken ct = default)
     {
+        dto = dto with
+        {
+            Name    = dto.Name.Trim(),
+            Email   = dto.Email.Trim().ToLowerInvariant(),
+            Phone   = dto.Phone?.Trim(),
+            Company = dto.Company?.Trim(),
+            City    = dto.City?.Trim(),
+        };
+
         var validation = await _updateValidator.ValidateAsync(dto, ct);
         if (!validation.IsValid)
             throw new ValidationException(validation.Errors);

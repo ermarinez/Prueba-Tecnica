@@ -6,16 +6,16 @@ import { usersApi } from '../api/usersApi'
 import { getApiErrorMessage } from '../api/axiosClient'
 
 const schema = z.object({
-  name: z.string().min(1, 'Name is required').max(100, 'Max 100 characters'),
-  email: z.string().min(1, 'Email is required').max(150, 'Max 150 characters').email('Invalid email'),
+  name: z.string().min(1, 'El nombre es requerido').max(100, 'Máximo 100 caracteres').regex(/^[^\d]+$/, 'El nombre no puede contener números'),
+  email: z.string().min(1, 'El correo es requerido').max(150, 'Máximo 150 caracteres').email('Correo inválido'),
   phone: z
     .string()
-    .max(20, 'Max 20 characters')
-    .regex(/^\d*$/, 'Phone must contain only digits')
+    .max(20, 'Máximo 20 caracteres')
+    .regex(/^\+?[\d\s\-()+]+$/, 'El teléfono contiene caracteres no permitidos')
     .optional()
     .or(z.literal('')),
-  company: z.string().max(100, 'Max 100 characters').optional().or(z.literal('')),
-  city: z.string().max(100, 'Max 100 characters').optional().or(z.literal('')),
+  company: z.string().max(100, 'Máximo 100 caracteres').optional().or(z.literal('')),
+  city: z.string().max(100, 'Máximo 100 caracteres').optional().or(z.literal('')),
 })
 
 type FormValues = z.infer<typeof schema>
@@ -72,7 +72,7 @@ export function CreateUserModal({ open, onClose, onCreated }: CreateUserModalPro
       className="rounded-xl shadow-2xl p-0 w-full max-w-lg backdrop:bg-black/40 open:flex open:flex-col"
     >
       <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-        <h2 className="text-lg font-semibold text-gray-800">Create User</h2>
+        <h2 className="text-lg font-semibold text-gray-800">Crear usuario</h2>
         <button
           type="button"
           onClick={onClose}
@@ -90,25 +90,25 @@ export function CreateUserModal({ open, onClose, onCreated }: CreateUserModalPro
           </div>
         )}
 
-        <Field label="Name *" error={errors.name?.message}>
+        <Field label="Nombre *" error={errors.name?.message}>
           <input
             {...register('name')}
             type="text"
             className={inputClass(!!errors.name)}
-            placeholder="John Doe"
+            placeholder="Juan Pérez"
           />
         </Field>
 
-        <Field label="Email *" error={errors.email?.message}>
+        <Field label="Correo *" error={errors.email?.message}>
           <input
             {...register('email')}
             type="email"
             className={inputClass(!!errors.email)}
-            placeholder="john@example.com"
+            placeholder="juan@ejemplo.com"
           />
         </Field>
 
-        <Field label="Phone" error={errors.phone?.message}>
+        <Field label="Teléfono" error={errors.phone?.message}>
           <input
             {...register('phone')}
             type="text"
@@ -119,7 +119,7 @@ export function CreateUserModal({ open, onClose, onCreated }: CreateUserModalPro
         </Field>
 
         <div className="grid grid-cols-2 gap-4">
-          <Field label="Company" error={errors.company?.message}>
+          <Field label="Empresa" error={errors.company?.message}>
             <input
               {...register('company')}
               type="text"
@@ -127,12 +127,12 @@ export function CreateUserModal({ open, onClose, onCreated }: CreateUserModalPro
               placeholder="Acme Corp"
             />
           </Field>
-          <Field label="City" error={errors.city?.message}>
+          <Field label="Ciudad" error={errors.city?.message}>
             <input
               {...register('city')}
               type="text"
               className={inputClass(!!errors.city)}
-              placeholder="New York"
+              placeholder="Ciudad de México"
             />
           </Field>
         </div>
@@ -144,14 +144,14 @@ export function CreateUserModal({ open, onClose, onCreated }: CreateUserModalPro
             disabled={isSubmitting}
             className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 disabled:opacity-50 transition-colors"
           >
-            Cancel
+            Cancelar
           </button>
           <button
             type="submit"
             disabled={isSubmitting}
             className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
           >
-            {isSubmitting ? 'Creating…' : 'Create User'}
+            {isSubmitting ? 'Creando…' : 'Crear usuario'}
           </button>
         </div>
       </form>

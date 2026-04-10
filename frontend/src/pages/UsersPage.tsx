@@ -83,7 +83,7 @@ export default function UsersPage() {
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null)
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm('Delete this user?')) return
+    if (!window.confirm('¿Eliminar este usuario?')) return
     await usersApi.deleteUser(id)
     refetch()
     setSelectedUserId(null)
@@ -94,10 +94,10 @@ export default function UsersPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Users</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Usuarios</h1>
           {data && (
             <p className="text-sm text-gray-500 mt-0.5">
-              {data.totalCount} user{data.totalCount !== 1 ? 's' : ''} total
+              {data.totalCount} usuario{data.totalCount !== 1 ? 's' : ''} en total
             </p>
           )}
         </div>
@@ -106,7 +106,7 @@ export default function UsersPage() {
           onClick={() => setModalOpen(true)}
           className="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors shadow-sm"
         >
-          + Create User
+          + Crear usuario
         </button>
       </div>
 
@@ -128,7 +128,7 @@ export default function UsersPage() {
         {status === 'loading' && <TableSkeleton rows={PAGE_SIZE} />}
 
         {status === 'error' && (
-          <ErrorState message={errorMessage ?? 'Something went wrong.'} onRetry={refetch} />
+          <ErrorState message={errorMessage ?? 'Algo salió mal.'} onRetry={refetch} />
         )}
 
         {status === 'success' && data && (
@@ -140,7 +140,7 @@ export default function UsersPage() {
                 <UserTable users={data.items} onRowClick={setSelectedUserId} />
                 <div className="border-t border-gray-100 px-6 py-3 flex items-center justify-between">
                   <span className="text-xs text-gray-400">
-                    Page {data.page} of {data.totalPages}
+                    Página {data.page} de {data.totalPages}
                   </span>
                   <Pagination
                     page={data.page}

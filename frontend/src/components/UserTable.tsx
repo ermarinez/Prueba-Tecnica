@@ -11,7 +11,7 @@ export function UserTable({ users, onRowClick }: UserTableProps) {
       <table className="min-w-full divide-y divide-gray-200 text-sm">
         <thead className="bg-gray-50">
           <tr>
-            {['Name', 'Email', 'Phone', 'Company', 'City', 'Created'].map(h => (
+            {['Nombre', 'Correo', 'Teléfono', 'Empresa', 'Ciudad', 'Creado'].map(h => (
               <th
                 key={h}
                 className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"
