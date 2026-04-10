@@ -13,6 +13,16 @@ Proyecto de prueba técnica con backend en .NET y frontend en Vite + React.
 - Inicialización del repositorio y primer commit.
 - Configuración de `.gitignore` para evitar archivos de build y dependencias.
 - Añadido README con información del proyecto.
+- Backend estructurado con capas Domain, Application e Infrastructure.
+- API REST de usuarios implementada en `backend/src/UserExplorer.API`.
+- Frontend React + TypeScript con componentes para tabla, filtros y modales.
+- Docker y `docker-compose.yml` configurados para levantar backend y frontend.
+
+## Próximos pasos
+
+- Añadir pruebas unitarias y de integración.
+- Ajustar documentación de endpoints y componentes.
+- Publicar la aplicación en un entorno de prueba o staging.
 
 ## Cómo ejecutar
 
