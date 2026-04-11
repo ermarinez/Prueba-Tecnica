@@ -20,15 +20,11 @@ export function useUsers(params: UserQueryParams) {
     isNetworkFailure: false,
   })
 
-  // Use a ref for the latest params so the effect can always see the current values
-  // without needing params in its dependency array (which would change every render).
   const paramsRef = useRef(params)
   paramsRef.current = params
 
-  // Serialize to a stable key so the effect fires only when values actually change.
+  // stringify para que el effect no dependa del objeto directamente (cambia referencia cada render)
   const paramsKey = JSON.stringify(params)
-
-  const retryRef = useRef<() => void>(() => undefined)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -50,9 +46,6 @@ export function useUsers(params: UserQueryParams) {
           isNetworkFailure: networkFail,
         }))
       })
-
-    // Expose a retry function that restarts the same effect imperatively
-    retryRef.current = () => controller.abort()
 
     return () => controller.abort()
   }, [paramsKey]) // eslint-disable-line react-hooks/exhaustive-deps

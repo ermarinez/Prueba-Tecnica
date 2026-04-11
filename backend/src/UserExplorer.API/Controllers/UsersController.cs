@@ -15,9 +15,6 @@ public class UsersController : ControllerBase
         _userService = userService;
     }
 
-    /// <summary>
-    /// Returns a paginated list of users. page and pageSize are required. pageSize is capped at 100.
-    /// </summary>
     [HttpGet]
     public async Task<IActionResult> GetUsers(
         [FromQuery] int page = 1,

@@ -15,7 +15,6 @@ import { ErrorState } from '../components/ui/ErrorState'
 
 const PAGE_SIZE = 20
 
-/** Read a safe integer from URLSearchParams; returns fallback when value is invalid. */
 function safeInt(value: string | null, fallback: number, min = 1): number {
   const n = parseInt(value ?? '', 10)
   return Number.isFinite(n) && n >= min ? n : fallback
@@ -24,23 +23,20 @@ function safeInt(value: string | null, fallback: number, min = 1): number {
 export default function UsersPage() {
   const [searchParams, setSearchParams] = useSearchParams()
 
-  // ── Read state from URL ────────────────────────────────────────────────────
   const page = safeInt(searchParams.get('page'), 1)
   const rawSearch = searchParams.get('search') ?? ''
   const rawCity = searchParams.get('city') ?? ''
   const rawCompany = searchParams.get('company') ?? ''
 
-  // ── Local controlled filter inputs (before debounce) ──────────────────────
   const [searchInput, setSearchInput] = useState(rawSearch)
   const [cityInput, setCityInput] = useState(rawCity)
   const [companyInput, setCompanyInput] = useState(rawCompany)
 
-  // ── Debounced values (400 ms) — only these hit the URL / API ──────────────
+  // 400ms porque con menos se siente que dispara demasiadas peticiones
   const search = useDebounce(searchInput, 400)
   const city = useDebounce(cityInput, 400)
   const company = useDebounce(companyInput, 400)
 
-  // Sync debounced values → URL (resets to page 1 when filters change)
   useMemo(() => {
     const next = new URLSearchParams()
     next.set('page', page.toString())
@@ -51,7 +47,6 @@ export default function UsersPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search, city, company])
 
-  // When filters change reset to page 1
   const handleFilterChange = (setter: (v: string) => void) => (v: string) => {
     setter(v)
     setSearchParams(prev => {
@@ -69,7 +64,6 @@ export default function UsersPage() {
     }, { replace: true })
   }
 
-  // ── Query params memo keeps object identity stable while values are same ──
   const queryParams = useMemo(
     () => ({ page, pageSize: PAGE_SIZE, search: search || undefined, city: city || undefined, company: company || undefined }),
     [page, search, city, company]
@@ -78,7 +72,6 @@ export default function UsersPage() {
   const { data, status, errorMessage, refetch } = useUsers(queryParams)
   const { options, refetchOptions } = useFilterOptions()
 
-  // ── Modals ────────────────────────────────────────────────────────────────
   const [modalOpen, setModalOpen] = useState(false)
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null)
 
@@ -91,7 +84,6 @@ export default function UsersPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Usuarios</h1>
@@ -110,7 +102,6 @@ export default function UsersPage() {
         </button>
       </div>
 
-      {/* Filters */}
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-4 mb-4">
         <UserFilters
           search={searchInput}
@@ -123,8 +114,7 @@ export default function UsersPage() {
         />
       </div>
 
-      {/* Table card */}
-      <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-x-auto">
         {status === 'loading' && <TableSkeleton rows={PAGE_SIZE} />}
 
         {status === 'error' && (

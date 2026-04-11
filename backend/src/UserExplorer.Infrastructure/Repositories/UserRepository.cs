@@ -18,10 +18,8 @@ public class UserRepository : IUserRepository
 
     public async Task<PagedResult<UserResponseDto>> GetPagedAsync(UserQueryParams query, CancellationToken ct = default)
     {
-        // Start with IQueryable — no query executed yet
         IQueryable<User> q = _context.Users.AsNoTracking();
 
-        // Apply filters dynamically; SQL only runs once at the end
         if (!string.IsNullOrWhiteSpace(query.Search))
         {
             var term = query.Search.ToLower();
@@ -43,7 +41,7 @@ public class UserRepository : IUserRepository
             .Skip((query.Page - 1) * query.PageSize)
             .Take(query.PageSize)
             .Select(u => new UserResponseDto(u.Id, u.Name, u.Email, u.Phone, u.Company, u.City, u.CreatedAt))
-            .ToListAsync(ct); // Single SQL call executed here
+            .ToListAsync(ct);
 
         return new PagedResult<UserResponseDto>(items, totalCount, query.Page, query.PageSize);
     }

@@ -7,22 +7,19 @@ export const apiClient = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 
-/** Returns true when err is a network/timeout error (no response received). */
 export function isNetworkError(err: unknown): boolean {
   return err instanceof AxiosError && !err.response
 }
 
-/** Extracts a human-readable message from an Axios error. */
 export function getApiErrorMessage(err: unknown): string {
-  if (!(err instanceof AxiosError)) return 'Unexpected error'
-  if (!err.response) return 'Could not connect to the server. Check your connection.'
+  if (!(err instanceof AxiosError)) return 'Error inesperado'
+  if (!err.response) return 'No se pudo conectar al servidor. Revisá tu conexión.'
 
   const data = err.response.data as Partial<ApiError & ApiValidationError>
 
   if (err.response.status === 400 && data.errors) {
-    const messages = Object.values(data.errors).flat()
-    return messages.join(' ')
+    return Object.values(data.errors).flat().join(' ')
   }
 
-  return data.detail ?? data.title ?? `Server error (${err.response.status})`
+  return data.detail ?? data.title ?? `Error del servidor (${err.response.status})`
 }
